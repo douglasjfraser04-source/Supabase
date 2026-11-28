@@ -1,0 +1,30 @@
+[versions]
+agp = "8.5.2"
+kotlin = "2.0.20"
+composeBom = "2024.09.00"
+activityCompose = "1.9.2"
+lifecycle = "2.8.4"
+navigationCompose = "2.8.0"
+supabase = "3.0.0"
+junit = "4.13.2"
+
+[libraries]
+androidx-core-ktx = { module = "androidx.core:core-ktx", version = "1.13.1" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+compose-ui = { module = "androidx.compose.ui:ui" }
+compose-material3 = { module = "androidx.compose.material3:material3" }
+compose-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+supabase-kt = { module = "io.github.jan.supabase:supabase-kt", version.ref = "supabase" }
+supabase-kt-auth = { module = "io.github.jan.supabase:supabase-kt-auth", version.ref = "supabase" }
+supabase-kt-postgrest = { module = "io.github.jan.supabase:supabase-kt-postgrest", version.ref = "supabase" }
+supabase-kt-storage = { module = "io.github.jan.supabase:supabase-kt-storage", version.ref = "supabase" }
+junit = { module = "junit:junit", version.ref = "junit" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
