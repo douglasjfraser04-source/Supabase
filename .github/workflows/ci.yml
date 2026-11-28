@@ -41,7 +41,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install XcodeGen
-        run: brew install xcodegen
+        run: brew install xcodegen || brew upgrade xcodegen || true
       - name: Generate project
         run: xcodegen generate
       - name: Test

@@ -9,6 +9,8 @@ import io.github.jan.supabase.auth.providers.builtin.Email
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 
 data class AuthUiState(
     val isSignedIn: Boolean = false,
@@ -35,7 +37,7 @@ class AuthViewModel : ViewModel() {
                 Supabase.client.auth.signUpWith(Email) {
                     this.email = email.trim()
                     this.password = password
-                    data = buildMap {
+                    data = buildJsonObject {
                         put("username", username.trim())
                         put("display_name", displayName.trim())
                     }

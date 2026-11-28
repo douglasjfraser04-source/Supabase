@@ -27,12 +27,16 @@ import com.socialconnect.app.core.Supabase
 import com.socialconnect.app.core.Validation
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.postgrest
-import io.github.jan.supabase.postgrest.query.Columns
+import io.github.jan.supabase.postgrest.query.Order
+import io.github.jan.supabase.postgrest.result.decodeList
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
 @Serializable
 data class Post(val id: String, val author_id: String, val content: String, val image_url: String? = null, val created_at: String)
+
+@Serializable
+data class NewPost(val author_id: String, val content: String)
 
 @Composable
 fun FeedScreen() {
@@ -44,7 +48,7 @@ fun FeedScreen() {
     suspend fun load() {
         try {
             posts = Supabase.client.postgrest["posts"].select {
-                order("created_at", io.github.jan.supabase.postgrest.query.Order.Direction.DESC)
+                order("created_at", Order.Direction.DESC)
                 limit(50)
             }.decodeList<Post>()
         } catch (e: Exception) {
@@ -67,8 +71,7 @@ fun FeedScreen() {
                         try {
                             val userId = Supabase.client.auth.currentUserOrNull()?.id ?: return@launch
                             Supabase.client.postgrest["posts"].insert {
-                                setBody(Post(id = "", author_id = userId, content = newPost.trim(), created_at = ""))
-                                select(Columns.NONE)
+                                setBody(NewPost(author_id = userId, content = newPost.trim()))
                             }
                             newPost = ""
                             load()
