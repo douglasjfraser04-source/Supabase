@@ -1,0 +1,26 @@
+project_id = "socialconnect"
+
+[api]
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+site_url = "socialconnect://auth-callback"
+additional_redirect_urls = ["socialconnect://auth-callback"]
+enable_signup = true
+enable_anonymous_sign_ins = false
+
+[auth.email]
+enable_confirmations = true
+double_confirm_changes = true
+enable_reauthentication = false
+
+[storage]
+enabled = true
+file_size_limit = "10MiB"

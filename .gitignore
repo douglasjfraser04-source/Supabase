@@ -1,0 +1,62 @@
+# ── Secrets (never commit) ──────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+
+# ── Supabase ────────────────────────────────────────────────────────────
+supabase/.temp/
+supabase/.branches/
+supabase/.worktrees/
+supabase/.supabase/
+
+# ── iOS / Xcode ─────────────────────────────────────────────────────────
+ios/Pods/
+ios/DerivedData/
+ios/*.xcworkspace
+!ios/*.xcodeproj
+ios/*.xcuserstate
+ios/*.xcuserdata/
+ios/.build/
+ios/build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# ── Android / Gradle ────────────────────────────────────────────────────
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/*.iml
+.gradle/
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# ── Node (tooling only) ─────────────────────────────────────────────────
+node_modules/
+dist/
+.next/
+.turbo/
+
+# ── OS / editor ─────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Logs / coverage ─────────────────────────────────────────────────────
+*.log
+coverage/
+lcov.info
