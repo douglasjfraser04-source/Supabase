@@ -32,8 +32,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.8"   # AGP 8.5.x is not compatible with the Gradle 9.x preinstalled on runners
-      - name: Unit tests
-        run: gradle test --stacktrace
+      - name: Unit tests (temporary diagnostics)
+        run: |
+          gradle test --stacktrace > gradle.log 2>&1; code=$?
+          tail -n 200 gradle.log >> "$GITHUB_STEP_SUMMARY" || true
+          exit $code
 
   ios:
     runs-on: macos-latest
