@@ -17,10 +17,10 @@ compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeB
 compose-ui = { module = "androidx.compose.ui:ui" }
 compose-material3 = { module = "androidx.compose.material3:material3" }
 compose-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
-supabase-kt = { module = "io.github.jan.supabase:supabase-kt", version.ref = "supabase" }
-supabase-kt-auth = { module = "io.github.jan.supabase:auth-kt", version.ref = "supabase" }
-supabase-kt-postgrest = { module = "io.github.jan.supabase:postgrest-kt", version.ref = "supabase" }
-supabase-kt-storage = { module = "io.github.jan.supabase:storage-kt", version.ref = "supabase" }
+supabase-kt = { module = "io.github.jan-tennert.supabase:supabase-kt", version.ref = "supabase" }
+supabase-kt-auth = { module = "io.github.jan-tennert.supabase:auth-kt", version.ref = "supabase" }
+supabase-kt-postgrest = { module = "io.github.jan-tennert.supabase:postgrest-kt", version.ref = "supabase" }
+supabase-kt-storage = { module = "io.github.jan-tennert.supabase:storage-kt", version.ref = "supabase" }
 junit = { module = "junit:junit", version.ref = "junit" }
 
 [plugins]
