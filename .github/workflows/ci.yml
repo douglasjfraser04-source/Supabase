@@ -35,7 +35,8 @@ jobs:
       - name: Unit tests (temporary diagnostics)
         run: |
           gradle test --stacktrace > gradle.log 2>&1; code=$?
-          tail -n 200 gradle.log >> "$GITHUB_STEP_SUMMARY" || true
+          tail -n 150 gradle.log >> "$GITHUB_STEP_SUMMARY" || true
+          tail -n 25 gradle.log | while IFS= read -r line; do echo "::error::${line:0:3000}"; done
           exit $code
 
   ios:
