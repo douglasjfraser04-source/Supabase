@@ -3,11 +3,11 @@ begin;
 select plan(8);
 
 -- All tables have RLS enabled (pg_tables has no rowsecurity column; use pg_class)
-select results_eq(
-  $$ select count(*)::int from pg_class
+select is(
+  (select count(*)::int from pg_class
      where relnamespace = 'public'::regnamespace
        and relname in ('profiles','posts','follows','likes','comments')
-       and relrowsecurity = true $$,
+       and relrowsecurity = true),
   5, 'RLS enabled on all app tables'
 );
 
@@ -50,7 +50,7 @@ select is_empty(
      where schemaname = 'public'
        and cmd in ('INSERT','UPDATE','DELETE')
        and (qual = 'true' or with_check = 'true') $$,
-  'no permissive write policies'
+  'no permissive public-schema write policies'
 );
 
 select * from finish();

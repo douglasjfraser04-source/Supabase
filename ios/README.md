@@ -26,5 +26,6 @@ URL scheme: `socialconnect://` (auth callback: `socialconnect://auth-callback`).
 ## Tests
 
 ```bash
+swift test   # core/validation tests via SwiftPM (no Xcode needed; also used by CI)
 xcodebuild test -scheme SocialConnect -destination 'platform=iOS Simulator,name=iPhone 15'
 ```

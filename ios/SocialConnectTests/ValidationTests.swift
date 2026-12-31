@@ -1,5 +1,5 @@
 import XCTest
-@testable import SocialConnect
+@testable import SocialConnectCore
 
 final class ValidationTests: XCTestCase {
     func testValidUsername() {

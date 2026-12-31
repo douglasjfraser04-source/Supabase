@@ -28,7 +28,6 @@ import com.socialconnect.app.core.Validation
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.query.Order
-import io.github.jan.supabase.postgrest.result.decodeList
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
@@ -48,7 +47,7 @@ fun FeedScreen() {
     suspend fun load() {
         try {
             posts = Supabase.client.postgrest["posts"].select {
-                order("created_at", Order.Direction.DESC)
+                order("created_at", Order.DESCENDING)
                 limit(50)
             }.decodeList<Post>()
         } catch (e: Exception) {
@@ -70,9 +69,9 @@ fun FeedScreen() {
                     scope.launch {
                         try {
                             val userId = Supabase.client.auth.currentUserOrNull()?.id ?: return@launch
-                            Supabase.client.postgrest["posts"].insert {
-                                setBody(NewPost(author_id = userId, content = newPost.trim()))
-                            }
+                            Supabase.client.postgrest["posts"].insert(
+                                NewPost(author_id = userId, content = newPost.trim())
+                            )
                             newPost = ""
                             load()
                         } catch (e: Exception) {
