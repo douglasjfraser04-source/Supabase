@@ -41,6 +41,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
+          set +e
           gradle test --stacktrace > gradle.log 2>&1; code=$?
           echo "::error::SENTINEL gradle_exit=$code log_lines=$(wc -l < gradle.log) log_bytes=$(wc -c < gradle.log)"
           grep -aE "FAILURE|error:|Caused by|What went wrong|Could not|Exception|e: " gradle.log | tail -n 10 | while IFS= read -r line; do echo "::error::$(printf '%s' "$line" | tr -d '\000-\010\013\014\016-\037' | cut -c1-1500)"; done
