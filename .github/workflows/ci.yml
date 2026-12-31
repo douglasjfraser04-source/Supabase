@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   supabase:
     runs-on: ubuntu-latest
@@ -33,10 +37,21 @@ jobs:
         with:
           gradle-version: "8.8"   # AGP 8.5.x is not compatible with the Gradle 9.x preinstalled on runners
       - name: Unit tests (temporary diagnostics)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           gradle test --stacktrace > gradle.log 2>&1; code=$?
-          tail -n 150 gradle.log >> "$GITHUB_STEP_SUMMARY" || true
-          tail -n 25 gradle.log | while IFS= read -r line; do echo "::error::${line:0:3000}"; done
+          {
+            echo "### Android gradle log tail (run $GITHUB_RUN_ID, exit $code)"
+            echo ''
+            echo '```'
+            tail -n 120 gradle.log
+            echo '```'
+          } > ci-comment.md
+          if [ -n "$PR_NUMBER" ]; then
+            gh pr comment "$PR_NUMBER" --body-file ci-comment.md || true
+          fi
           exit $code
 
   ios:
