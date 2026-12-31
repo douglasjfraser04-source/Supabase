@@ -34,8 +34,6 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.8"   # AGP 8.5.x is not compatible with the Gradle 9.x preinstalled on runners
       - name: Unit tests (temporary diagnostics)
         env:
           GH_TOKEN: ${{ github.token }}
