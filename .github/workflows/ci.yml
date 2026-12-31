@@ -6,8 +6,7 @@ on:
   pull_request:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   supabase:
@@ -34,23 +33,8 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
-      - name: Unit tests (temporary diagnostics)
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          set +e
-          gradle test --stacktrace > gradle.log 2>&1; code=$?
-          echo "::error::SENTINEL gradle_exit=$code log_lines=$(wc -l < gradle.log) log_bytes=$(wc -c < gradle.log)"
-          grep -aE "FAILURE|error:|Caused by|What went wrong|Could not|Exception|e: " gradle.log | tail -n 10 | while IFS= read -r line; do echo "::error::$(printf '%s' "$line" | tr -d '\000-\010\013\014\016-\037' | cut -c1-1500)"; done
-          tr -d '\000-\010\013\014\016-\037' < gradle.log > /tmp/clean.log 2>/dev/null || cp gradle.log /tmp/clean.log
-          B64=$(base64 -w0 /tmp/clean.log)
-          gh api --method POST repos/$GITHUB_REPOSITORY/git/refs -f ref=refs/heads/ci-logs -f sha=$GITHUB_SHA >/dev/null 2>&1 || true
-          gh api --method PUT repos/$GITHUB_REPOSITORY/contents/logs/android-run-$GITHUB_RUN_ID.txt -f message="android gradle log $GITHUB_RUN_ID" -f content="$B64" -f branch=ci-logs >/dev/null 2>&1 || echo "::error::UPLOAD_FAILED"
-          if [ -n "$PR_NUMBER" ]; then
-            gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "android exit=$code log_bytes=$(wc -c < gradle.log) (full log uploaded to ci-logs branch)" >/dev/null 2>&1 || echo "::error::COMMENT_FAILED"
-          fi
-          exit $code
+      - name: Unit tests
+        run: gradle test --stacktrace
 
   ios:
     runs-on: macos-latest
