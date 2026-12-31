@@ -47,7 +47,7 @@ fun FeedScreen() {
     suspend fun load() {
         try {
             posts = Supabase.client.postgrest["posts"].select {
-                order("created_at", Order.Direction.DESC)
+                order("created_at", Order.DESCENDING)
                 limit(50)
             }.decodeList<Post>()
         } catch (e: Exception) {

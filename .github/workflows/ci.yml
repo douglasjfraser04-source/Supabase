@@ -40,9 +40,5 @@ jobs:
         working-directory: ios
     steps:
       - uses: actions/checkout@v4
-      - name: Install XcodeGen
-        run: brew install xcodegen || brew upgrade xcodegen || true
-      - name: Generate project
-        run: xcodegen generate
-      - name: Test
-        run: xcodebuild test -scheme SocialConnect -destination 'platform=iOS Simulator,name=iPhone 15' -project SocialConnect.xcodeproj
+      - name: Core tests (SwiftPM)
+        run: swift test
